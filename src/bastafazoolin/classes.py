@@ -52,3 +52,17 @@ class Menu:
 
         return header + times + separator + menu_items + footer
     
+    def calculate_bill(self, purchased_items):
+        return sum(self.items.get(item, 0) for item in purchased_items)
+    
+    def print_recipt(self, purchased_items):
+        print("\n{:-^60}\n".format(f" {self.name.upper()} MENU RECIPT"))
+    
+        for item in purchased_items:
+          if item in self.items:
+            print("{:<45} ${:>10.2f}".format(item, self.items[item]))
+
+        total = self.calculate_bill(purchased_items)
+
+        print("-" * 60)
+        print("{:<45} ${:>10.2f}".format("TOTAL", total))
