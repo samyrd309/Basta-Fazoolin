@@ -1,0 +1,39 @@
+# Basta Fazoolin' (Proyecto)
+
+Proyecto de ejemplo para gestionar un restaurante familiar estilo italiano. Permite modelar negocios, franquicias y menús con rangos horarios.
+
+## Estructura
+- `classes.py` — Contiene las clases principales:
+  - [`Business`](classes.py) — Representa el negocio con sus franquicias.
+  - [`Franchise`](classes.py) — Representa una sede con dirección y menús.
+  - [`Franchise.aviable_menus`](classes.py) — Método para obtener menús disponibles a una hora.
+  - [`Menu`](classes.py) — Representa un menú con ítems, precios y horario; redefine `__repr__` para formato de salida.
+
+## Características
+- Definición de menús con precios.
+- Filtrado de menús disponibles según hora.
+- Salida formateada y legible de menús.
+
+## Uso básico
+Ejemplo de uso en Python:
+
+```python
+from classes import Business, Franchise, Menu
+
+items = {"pizza": 11.99, "pasta": 13.50}
+dinner = Menu("Dinner", items, 1700, 2300)
+
+fran = Franchise("123 Main St", [dinner])
+biz = Business("Basta Fazoolin'", [fran])
+
+print(fran)                       # -> muestra la dirección
+print(dinner)                     # -> muestra menú formateado
+print(fran.aviable_menus(1900))   # -> devuelve menús disponibles a las 19:00
+```
+
+## Contribuciones
+- Mantener nombres y horas en formato entero (por ejemplo, 1700 para 17:00).
+- Añadir tests o validaciones si se desea robustecer entradas.
+
+## Licencia
+Proyecto de práctica — adaptar según necesidad.
